@@ -513,7 +513,6 @@ class TestKubevirt(TestBase):
 
         config = self.create_config(name='test', wrapper=None, type='kubevirt',
                                     owner='owner', kubeconfig='/etc/hosts',
-                                    namespace='default',
                                     hypervisor_id_fallback=True)
 
         with patch.dict('os.environ', {'KUBECONFIG': '/dev/null'}):
@@ -544,8 +543,7 @@ class TestKubevirt(TestBase):
         client.get_vms.return_value = self.vms()
 
         config = self.create_config(name='test', wrapper=None, type='kubevirt',
-                                    owner='owner', kubeconfig='/etc/hosts',
-                                    namespace='default')
+                                    owner='owner', kubeconfig='/etc/hosts')
 
         with patch.dict('os.environ', {'KUBECONFIG': '/dev/null'}):
             kubevirt = Virt.from_config(self.logger, config, Datastore())
@@ -576,7 +574,6 @@ class TestKubevirt(TestBase):
 
         config = self.create_config(name='test', wrapper=None, type='kubevirt',
                                     owner='owner', kubeconfig='/etc/hosts',
-                                    namespace='default',
                                     hypervisor_id_fallback=True)
 
         with patch.dict('os.environ', {'KUBECONFIG': '/dev/null'}):
@@ -595,8 +592,7 @@ class TestKubevirt(TestBase):
         client.host = 'kubeserver'
 
         config = self.create_config(name='test', wrapper=None, type='kubevirt',
-                                    owner='owner', kubeconfig='/etc/hosts',
-                                    namespace='default')
+                                    owner='owner', kubeconfig='/etc/hosts')
 
         with patch.dict('os.environ', {'KUBECONFIG': '/dev/null'}):
             kubevirt = Virt.from_config(self.logger, config, Datastore())
@@ -664,25 +660,6 @@ class TestKubevirt(TestBase):
 
         kubevirt = Virt.from_config(self.logger, config, Datastore())
         self.assertEqual("~/.kube/config", kubevirt._path)
-
-    def test_empty_namespace(self):
-        config = self.create_config(name='test', wrapper=None, type='kubevirt',
-                                    owner='owner')
-
-        kubevirt = Virt.from_config(self.logger, config, Datastore())
-        self.assertEqual("", kubevirt._namespace)
-
-    @patch("virtwho.virt.kubevirt.kubevirt.KubeClient")
-    def test_namespace(self, kube_client):
-        config = self.create_config(name='test', wrapper=None, type='kubevirt',
-                                    owner='owner', kubeconfig='/etc/hosts',
-                                    namespace='my-namespace')
-
-        kubevirt = Virt.from_config(self.logger, config, Datastore())
-        self.assertEqual("my-namespace", kubevirt._namespace)
-
-        kubevirt.prepare()
-        kube_client.assert_called_once_with('my-namespace', '/etc/hosts', '', False)
 
     @patch("virtwho.virt.kubevirt.config._get_kube_config_loader_for_yaml_file",
            return_value=Mock())

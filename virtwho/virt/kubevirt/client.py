@@ -32,8 +32,7 @@ _TIMEOUT = 60
 
 class KubeClient:
 
-    def __init__(self, namespace, path, version, insecure):
-        self.namespace = namespace
+    def __init__(self, path, version, insecure):
         cfg = config.Configuration()
         cl = config._get_kube_config_loader_for_yaml_file(path)
         cl.load_and_set(cfg)
@@ -80,10 +79,7 @@ class KubeClient:
             raw=True)
 
     def get_vms(self):
-        if self.namespace:
-            return self._request('/apis/kubevirt.io/' + self._version + '/namespaces/' + self.namespace + '/virtualmachineinstances')
-        else:
-            return self._request('/apis/kubevirt.io/' + self._version + '/virtualmachineinstances')
+        return self._request('/apis/kubevirt.io/' + self._version + '/virtualmachineinstances')
 
     def _kubevirt_version(self):
         versions = self._request('/apis/kubevirt.io')

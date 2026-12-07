@@ -1,5 +1,5 @@
 Name:           virt-who
-Version:        1.32.1
+Version:        1.33.0
 Release:        1%{?dist}
 
 Summary:        Agent for reporting virtual guest IDs to subscription-manager
@@ -87,6 +87,34 @@ install -m 644 virt-who-zsh %{buildroot}/%{_datadir}/zsh/site-functions/_virt-wh
 
 
 %changelog
+* Mon Dec 07 2026 Christopher Snyder <csnyder@redhat.com> 1.33.0-1
+- Revert "feat(kubevirt): support namespace-scoped API access"
+  (jlocash@redhat.com)
+- fix(kubevirt): report physical CPU sockets from cAdvisor metrics
+  (jlocash@redhat.com)
+- ci(packit): fix RPM version parsing from git tags (jlocash@redhat.com)
+- feat(kubevirt): support namespace-scoped API access (jlocash@redhat.com)
+- feat(hyperv): implement support for kerberos authentication
+  (jlocash@redhat.com)
+- feat(hyperv): add auth_method, kerberos_keytab, kerberos_principal config
+  options (jlocash@redhat.com)
+- ci(packit): build RHEL 10 RPMs for PRs (jlocash@redhat.com)
+- fix(suds): handle str message in Request/Reply __unicode__
+  (jajerome@redhat.com)
+- ci: bump actions/checkout from 6 to 7
+  (49699333+dependabot[bot]@users.noreply.github.com)
+- fix(docks): fix duplicate numbering in virt-who man page
+  (pschrimp@redhat.com)
+- ci: bump actions/checkout from 5 to 6
+  (49699333+dependabot[bot]@users.noreply.github.com)
+- ci: bump actions/checkout from 4 to 5
+  (49699333+dependabot[bot]@users.noreply.github.com)
+- fix: Revert "Merge pull request #415 from candlepin/jhnidek/CCT-606"
+  (jhnidek@redhat.com)
+- fix: Try to convert ESX VM UUID after hw upgrade (jhnidek@redhat.com)
+- Fix configuration for Packit 1.0.0 (125959684+packit-public-repos-
+  bot@users.noreply.github.com)
+
 * Tue Jul 16 2024 Jiri Hnidek <jhnidek@redhat.com> 1.32.1-1
 - Creating another release, because 1.32.0-3 was
   created on dist-git
